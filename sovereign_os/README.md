@@ -31,10 +31,41 @@ print(result.passed)   # True
 print(result.reasons)  # ['RC_COERENT_PASS']
 ```
 
-Run the fixture harness:
+### Governance layer (agentic interface)
+
+The governance layer lets agents declare intents, lets external systems report
+deltas, and enforces pause/rollback/continue decisions in real time:
+
+```python
+from sovereign_os.governance import DeltaReport, GovernanceEngine, IntentDeclaration
+
+engine = GovernanceEngine()
+engine.event_bus.subscribe("odr.breach", lambda v: print("BREACH:", v.recommendations))
+
+intent = engine.declare_intent(
+    IntentDeclaration.create("I: AGENT->SET(STATUS:TASK-001, VAL:STATE{COMPLETE})")
+)
+verdicts = engine.submit_delta(
+    DeltaReport.create(
+        "D: CI: SET(STATUS:TASK-001, VAL:STATE{COMPLETE})?EVID:REF{PR-42}",
+        source_system="CI",
+    )
+)
+print(verdicts[0].output, verdicts[0].recommendations)
+
+# What-if analysis without touching real state:
+engine.simulate(intent.intent_id, "D: SIM: SET(STATUS:TASK-001, VAL:STATE{COMPLETE})")
+
+# Persistence:
+state = engine.snapshot()
+engine = GovernanceEngine.from_snapshot(state)
+```
+
+Run the fixture harness and the agent scenario:
 
 ```bash
 python examples/run_harness.py
+python examples/agent_scenario.py
 ```
 
 Run the tests:
@@ -75,8 +106,17 @@ sovereign_os/
 ├── predicates.py     # predicate_equivalents(), event_satisfies_intent()
 ├── contamination.py  # detect_contamination()
 ├── odr.py            # update_odr_and_check()
-└── cal.py            # CAL_decide() — the decision engine (imports everything;
-                      #                nothing imports from it)
+├── cal.py            # CAL_decide() — the decision engine (imports everything;
+│                     #                nothing imports from it)
+└── governance/       # Agentic layer on top of the core (core never imports it)
+    ├── models.py           # IntentDeclaration, DeltaReport, Verdict, GovernanceState
+    ├── errors.py           # GovernanceError, IntentNotFoundError, ContextRestoreError
+    ├── event_bus.py        # EventBus — synchronous pub/sub hooks
+    ├── context_manager.py  # serialize / restore / fork / diff contexts
+    ├── intent_store.py     # IntentStore — registry with TTL expiry + object matching
+    ├── delta_ingestion.py  # DeltaIngestion — validate + route deltas to intents
+    ├── arbiter.py          # Arbiter — CAL_decide + verdicts + recommendations
+    └── engine.py           # GovernanceEngine — orchestrator, snapshot/restore
 ```
 
 ### CAL decision precedence
