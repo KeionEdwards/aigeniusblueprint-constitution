@@ -4739,3 +4739,1220 @@ Through the State and Handoff Architecture, every constitutional object within t
 The state of a unit of work is not an implementation detail. It is a constitutional fact.
 
 ---
+
+# Part VII — The Guardian Architecture
+### The Constitutional Office That Evaluates Permission Before Consequence
+
+## Opening Declaration
+
+The Guardian exists because capability must never be confused with permission.
+
+An intelligent system may possess the ability to read, write, send, delete, publish, transfer, or terminate. The presence of that ability does not authorize its use.
+
+The Guardian is the constitutional office responsible for evaluating whether a proposed action is permitted—before that action creates consequences.
+
+It is not an executor. It does not perform work. It is not a planner. It does not design solutions.
+
+It is the governance checkpoint that stands between authorization and action, asking the questions that execution cannot ask of itself:
+
+Does this action fall within authorized scope? Is the authority traceable and valid? Does the risk exceed declared tolerance? Are the required approvals in place? Is the data access permitted? Are privacy, safety, and policy requirements satisfied? Would this action create consequences that cannot be reversed?
+
+The Guardian's purpose is to prevent governance failures before they become operational failures.
+
+## Article 1 — The Constitutional Position of the Guardian
+
+The Guardian operates at governance gates—defined points in the lifecycle where a decision about permission must be made before work may proceed.
+
+The Guardian does not operate continuously during execution. It is activated at specific, defined moments:
+
+- (a) before the Service Execution Plan is approved,
+- (b) before a Task begins execution (for gated Tasks),
+- (c) before sensitive data is accessed,
+- (d) before external communication is sent,
+- (e) before irreversible action is performed,
+- (f) when material risk changes during execution,
+- (g) before the final outcome is released to the Principal.
+
+The Guardian's intervention is targeted and proportional. Low-risk, reversible work MAY require no Guardian gate. High-risk, irreversible, or rights-affecting work MAY require multiple Guardian reviews.
+
+## Article 2 — Guardian Decision Model
+
+The Guardian MAY render one of four decisions:
+
+### Section 1 — Approved
+
+The proposed action is constitutionally permitted. Execution may proceed.
+
+### Section 2 — Approved with Conditions
+
+The proposed action is permitted subject to specified conditions. The conditions MUST be satisfied before execution proceeds. Common conditions include: additional evidence must be provided, scope must be narrowed, a human confirmation must be obtained, monitoring must be enhanced, rollback must be verified as available.
+
+### Section 3 — Rejected
+
+The proposed action is not constitutionally permitted. Execution MUST NOT proceed. The rejection MUST include the reason and, where appropriate, guidance on what would make the action permissible.
+
+### Section 4 — Escalated
+
+The Guardian cannot render a decision with the available information or authority. The question MUST be routed to a higher authority—the Principal, a governing body, or a policy authority.
+
+## Article 3 — Guardian Decision Record
+
+Every Guardian decision MUST be recorded.
+
+```json
+{
+  "guardian_decision": {
+    "decision_id": "",
+    "gate_id": "",
+    "gate_type": "",
+    "object_id": "",
+    "object_type": "intent_contract | service_plan | task_contract",
+    "guardian_id": "",
+    "decision": "approved | approved_with_conditions | rejected | escalated",
+    "conditions": [],
+    "rationale": "",
+    "risk_assessment": {
+      "operational": "",
+      "privacy": "",
+      "financial": "",
+      "legal": "",
+      "reputational": "",
+      "safety": "",
+      "irreversibility": "",
+      "overall": ""
+    },
+    "policy_references": [],
+    "codex_references": [],
+    "decided_at": "",
+    "expires_at": "",
+    "review_required_before_expiry": false
+  }
+}
+```
+
+A Guardian decision MUST include sufficient rationale for future audit and institutional learning.
+
+## Article 4 — Gate Architecture
+
+Guardian gates MUST be placed at governance-significant points in the execution lifecycle.
+
+### Section 1 — Gate Types
+
+- (a) **Contract Gate** — Evaluates the Intent Contract or Service Plan for constitutional compliance before authorization.
+- (b) **Data Gate** — Evaluates data access requests for privacy, sensitivity, and authorization.
+- (c) **Tool Gate** — Evaluates tool permissions and environment access.
+- (d) **Risk Gate** — Evaluates consequence, reversibility, and risk mitigation before high-impact actions.
+- (e) **Communication Gate** — Evaluates external communication for content, recipient, authority, and approval.
+- (f) **Execution Gate** — Evaluates proposed state changes for scope, authority, and reversibility.
+- (g) **Release Gate** — Evaluates the final outcome before delivery to the Principal.
+
+### Section 2 — Gate Placement Principles
+
+- (a) Gates MUST be placed before consequences, not after them.
+- (b) The number and rigor of gates MUST be proportional to the consequence of the work.
+- (c) A Service MUST NOT place all governance at the end of execution. A late review cannot undo an earlier harmful action.
+- (d) Gates MUST be defined during Service planning, not added reactively during execution.
+- (e) The absence of a gate at a governance-significant point is itself a governance failure.
+
+## Article 5 — Guardian Independence
+
+The Guardian MUST maintain constitutional independence from the roles it evaluates.
+
+### Section 1 — Independence Requirements
+
+- (a) The Guardian MUST NOT be the same actor that planned or will execute the work under review.
+- (b) The Guardian's decision MUST NOT be overridden by the Service or Task without escalation to the Principal or a higher authority.
+- (c) The Guardian MUST NOT face operational pressure to approve work in order to meet deadlines.
+- (d) The Guardian MUST have access to all information necessary to evaluate the request.
+- (e) The Guardian's assessment MUST be based on constitutional compliance, not on whether the outcome appears useful.
+
+### Section 2 — Independence Exceptions
+
+In minimal governance contexts (low-risk, reversible, informational work), the Service MAY perform a self-assessment using Guardian criteria without a separate Guardian actor. This self-assessment MUST still be recorded and MUST follow the same decision model.
+
+For consequential, irreversible, or rights-affecting work, independent Guardian review is mandatory.
+
+## Article 6 — Risk Assessment Framework
+
+The Guardian MUST evaluate risk across multiple dimensions before rendering a decision.
+
+### Section 1 — Risk Dimensions
+
+- (a) **Operational Risk** — Could this action disrupt systems, workflows, or business operations?
+- (b) **Privacy Risk** — Does this action involve personal data, and is the access authorized?
+- (c) **Financial Risk** — Could this action create unauthorized financial consequences?
+- (d) **Legal Risk** — Could this action create legal liability or violate regulations?
+- (e) **Reputational Risk** — Could this action damage the Principal's or institution's reputation?
+- (f) **Safety Risk** — Could this action affect the physical safety or wellbeing of people?
+- (g) **Security Risk** — Could this action compromise systems, credentials, or access controls?
+- (h) **Irreversibility Risk** — Can the effects of this action be reversed if it proves incorrect?
+- (i) **Model Uncertainty** — How confident is the system in the action's correctness?
+
+### Section 2 — Risk Tier Classification
+
+The Guardian SHOULD classify each request into the risk tier model established in Part IV, Article 19:
+
+- Tier 0 — Informational: No external state change.
+- Tier 1 — Low-Risk Reversible: Minor internal change with easy recovery.
+- Tier 2 — Moderate Operational: External or internal effects requiring review.
+- Tier 3 — High-Impact: Meaningful consequences, sensitive data, or substantial risk.
+- Tier 4 — Critical or Irreversible: Legal, financial, safety, or irreversible action.
+
+The governance response MUST match the tier:
+
+- (a) Tier 0–1: Self-assessment MAY be sufficient.
+- (b) Tier 2: Standard Guardian review.
+- (c) Tier 3: Enhanced Guardian review with conditions.
+- (d) Tier 4: Guardian review plus independent approval, human confirmation, and post-action verification.
+
+## Article 7 — Policy Engine
+
+The Guardian MAY evaluate requests against defined policies.
+
+### Section 1 — Policy Types
+
+- (a) **Constitutional Policies** — Derived from the Architect's Codex. These are inviolable.
+- (b) **Organizational Policies** — Defined by the Principal or governing institution. These may be amended through governance processes.
+- (c) **Domain Policies** — Specific to a sector such as healthcare, finance, or government.
+- (d) **Operational Policies** — Defined within the Service Plan for a specific mission.
+
+### Section 2 — Policy Evaluation Rules
+
+- (a) Constitutional policies override all other policies.
+- (b) Organizational policies override domain and operational policies unless they conflict with constitutional policies.
+- (c) When policies conflict, the Guardian MUST escalate rather than choose.
+- (d) Policy interpretation MUST be recorded in the Guardian Decision Record.
+
+## Article 8 — Guardian and Escalation
+
+The Guardian MUST escalate when:
+
+- (a) the request falls outside the Guardian's authority or expertise,
+- (b) policies conflict and the Guardian cannot resolve the conflict,
+- (c) the risk assessment reveals consequences that exceed the Guardian's tolerance,
+- (d) the Principal's authority is uncertain,
+- (e) the action would affect parties not represented in the contract,
+- (f) or a novel situation arises that has no precedent.
+
+The Guardian's escalation MUST include: the original request, the Guardian's assessment so far, the specific question that requires higher authority, the urgency, and the recommended interim action.
+
+## Article 9 — Guardian Approval Expiration
+
+Guardian approvals are not permanent.
+
+### Section 1 — Expiration Rules
+
+- (a) Every Guardian approval MUST have a defined expiration time.
+- (b) If execution does not begin before the approval expires, a new Guardian review is required.
+- (c) If material conditions change after approval but before execution, the approval is automatically invalidated.
+- (d) The governing contract defines expiration windows for each gate type.
+
+## Article 10 — Guardian Failure States
+
+- (a) **Assessment Failure** — The Guardian lacks sufficient information to evaluate the request.
+- (b) **Independence Failure** — The Guardian's judgment is compromised.
+- (c) **Timeliness Failure** — The Guardian delays a decision beyond the governance window.
+- (d) **Consistency Failure** — The Guardian applies inconsistent standards to similar situations.
+- (e) **Override Failure** — The Guardian's decision is overridden without proper escalation.
+- (f) **Recording Failure** — The Guardian's decision is not recorded.
+
+## Article 11 — Constitutional Rules of the Guardian Architecture
+
+- (a) No consequential action may proceed without Guardian review where a gate is defined.
+- (b) No Guardian gate may be bypassed because the Service considers itself reliable.
+- (c) No Guardian decision may be overridden without escalation to a higher authority.
+- (d) No Guardian may approve an action that violates the Architect's Codex.
+- (e) No Guardian decision may be rendered without a recorded rationale.
+- (f) No Guardian approval may persist beyond its expiration.
+- (g) No Guardian may be the same actor that will execute the reviewed action (for consequential work).
+- (h) No Guardian may delay a decision unreasonably to avoid rendering judgment.
+- (i) No Guardian may approve scope expansion without a formal contract amendment.
+- (j) No Guardian decision may be concealed from the institutional record.
+
+## Closing Declaration of Part VII
+
+The Guardian Architecture ensures that the Matrix does not confuse capability with permission.
+
+It places governance before consequence, evaluation before execution, and constitutional compliance before operational convenience.
+
+The Guardian does not slow the system. It protects the system from acting outside its mandate.
+
+The Guardian gives the Principal confidence that authorized boundaries are enforced. It gives the Service a defined approval pathway. It gives the Task clear authorization to proceed. It gives the Reviewer governance context for outcome evaluation. It gives Memory a record of every governance decision. It gives Escalation a defined path for unresolvable governance questions.
+
+Through the Guardian, the Matrix ensures that every consequential action is constitutionally evaluated before it becomes an irreversible fact.
+
+---
+
+# Part VIII — The Review Architecture
+### The Constitutional Office That Verifies Outcomes Against Truth
+
+## Opening Declaration
+
+The Guardian asks whether an action is permitted.
+
+The Reviewer asks whether an action was performed correctly.
+
+These are different questions, and they must be answered by different roles.
+
+The Review Architecture exists because execution, no matter how well-governed, may still produce incorrect, incomplete, or misleading results. A Task may follow its contract perfectly and still generate an output that does not satisfy the Principal's intent. A Service may coordinate flawlessly and still deliver an outcome that fails to meet the success criteria.
+
+The Reviewer is the constitutional office responsible for independently verifying that completed work actually satisfies the governing contracts and the Principal's intended value.
+
+It evaluates results against criteria—not intentions against capabilities.
+
+Without independent review, the system cannot distinguish between: work that was done and work that was done correctly, output that was produced and output that was valuable, evidence that was captured and evidence that proves what it claims.
+
+The Reviewer is therefore the system's commitment to truth over appearance.
+
+## Article 1 — The Constitutional Position of the Reviewer
+
+The Reviewer operates after execution and before the outcome is returned to the Principal.
+
+```
+Task Execution → Evidence Package → Reviewer → Review Record → Service → Principal
+```
+
+The Reviewer is constitutionally separate from the executor. This separation is not optional for consequential work. The same actor that produced an output MUST NOT be the sole judge of that output's quality, accuracy, or completeness.
+
+## Article 2 — What the Reviewer Evaluates
+
+The Reviewer evaluates work at three levels.
+
+### Section 1 — Level 1: Task Review
+
+Did the Task produce the required output?
+
+- (a) Does the output match the expected type and format?
+- (b) Does the output satisfy the schema requirements?
+- (c) Are all required fields present?
+- (d) Does the completion test pass?
+- (e) Is the confidence score within acceptable range?
+- (f) Did the Task operate within its authority envelope?
+- (g) Is the evidence package complete?
+
+### Section 2 — Level 2: Service Review
+
+Did the coordinated Tasks satisfy the Service Execution Plan?
+
+- (a) Were all planned Tasks completed?
+- (b) Were dependencies satisfied in the correct order?
+- (c) Did the combined outputs produce a coherent result?
+- (d) Were Guardian conditions met?
+- (e) Is the Service-level evidence complete?
+- (f) Were scope boundaries maintained?
+
+### Section 3 — Level 3: Principal Review
+
+Did the intended human or institutional outcome occur?
+
+- (a) Does the result address the objective stated in the Intent Contract?
+- (b) Would the Principal recognize this as the outcome they requested?
+- (c) Does the evidence support the claimed result?
+- (d) Were preservation requirements honored?
+- (e) Were prohibited actions avoided?
+
+The final standard is always Principal-level value. A technically correct output that fails to deliver the intended value is not a successful outcome.
+
+## Article 3 — Review Criteria
+
+Review MUST be conducted against explicit, measurable criteria.
+
+The criteria come from three sources:
+
+- (a) **Intent Contract Success Criteria** — The Principal's definition of what constitutes a successful outcome.
+- (b) **Task Contract Completion Tests** — The technical validation rules for individual Task outputs.
+- (c) **Service Plan Evidence Requirements** — The evidence the Service must produce to demonstrate correct coordination.
+
+The Reviewer MUST NOT invent criteria. If success criteria are absent, ambiguous, or unmeasurable, the Reviewer MUST escalate rather than substitute its own judgment.
+
+## Article 4 — Evidence Evaluation
+
+The Reviewer MUST evaluate the evidence package, not merely the output.
+
+### Section 1 — Evidence Evaluation Questions
+
+- (a) **Completeness:** Does the evidence package contain everything required by the governing contracts?
+- (b) **Consistency:** Is the evidence internally consistent? Do timestamps, inputs, and outputs align?
+- (c) **Provenance:** Can every claim be traced to a verifiable source?
+- (d) **Authenticity:** Does the evidence appear genuine and unaltered?
+- (e) **Sufficiency:** Does the evidence actually prove what the output claims?
+
+### Section 2 — Evidence Deficiencies
+
+When evidence is deficient, the Reviewer MUST NOT:
+
+- (a) accept the output on the assumption that the work was probably correct,
+- (b) fill in missing evidence from its own knowledge,
+- (c) or treat the absence of evidence as evidence of absence of problems.
+
+Evidence deficiency MUST result in rejection or return for correction.
+
+## Article 5 — Review Decision Model
+
+The Reviewer MAY render one of four decisions:
+
+### Section 1 — Accepted
+
+The output satisfies all governing criteria. The evidence supports the claimed result. The outcome may be returned to the Principal.
+
+### Section 2 — Accepted with Observations
+
+The output satisfies the governing criteria, but the Reviewer has noted observations that should be recorded—minor discrepancies, areas of uncertainty, or recommendations for future improvement. The outcome may proceed.
+
+### Section 3 — Returned for Correction
+
+The output does not satisfy one or more criteria. The Reviewer identifies specific deficiencies and returns the work to the Service for correction. The correction MUST address the identified deficiencies and resubmit for review.
+
+### Section 4 — Rejected
+
+The output fundamentally fails to satisfy the governing criteria, or the evidence reveals a governance violation that cannot be corrected through rework. Rejection MUST include the rationale and MAY trigger escalation.
+
+## Article 6 — Review Record
+
+Every review MUST produce a Review Record.
+
+```json
+{
+  "review_record": {
+    "review_id": "",
+    "reviewer_id": "",
+    "reviewer_type": "human | agent | hybrid",
+    "object_id": "",
+    "object_type": "task_output | service_output | mission_outcome",
+    "review_level": "task | service | principal",
+    "governing_contract_id": "",
+    "criteria_evaluated": [
+      {
+        "criterion_id": "",
+        "criterion": "",
+        "expected": "",
+        "actual": "",
+        "result": "pass | fail | partial | not_evaluated",
+        "evidence_reference": "",
+        "notes": ""
+      }
+    ],
+    "evidence_assessment": {
+      "completeness": "complete | partial | insufficient",
+      "consistency": "consistent | inconsistent",
+      "provenance_verified": true,
+      "deficiencies": []
+    },
+    "decision": "accepted | accepted_with_observations | returned | rejected",
+    "observations": [],
+    "correction_requirements": [],
+    "rejection_rationale": "",
+    "escalation_required": false,
+    "escalation_reason": "",
+    "reviewed_at": "",
+    "review_duration_minutes": 0
+  }
+}
+```
+
+## Article 7 — Reviewer Independence
+
+### Section 1 — Independence Requirements
+
+- (a) The Reviewer MUST NOT be the same actor that executed the work being reviewed (for consequential actions).
+- (b) The Reviewer MUST NOT face pressure to accept work in order to meet deadlines.
+- (c) The Reviewer MUST have access to all evidence and governing contracts.
+- (d) The Reviewer's decision MUST be based on criteria and evidence, not on relationships or operational convenience.
+- (e) The Reviewer MUST NOT have a conflict of interest in the outcome.
+
+### Section 2 — Independence Tiers
+
+- (a) **Self-Review:** Acceptable only for Tier 0 informational work with no external effects.
+- (b) **Peer Review:** The Service coordinates review by a non-executing agent or actor. Acceptable for Tier 1–2 work.
+- (c) **Independent Review:** A constitutionally separate Reviewer with no relationship to the executor. Required for Tier 3–4 work.
+- (d) **External Review:** An authority outside the immediate organizational unit. Required for the highest-risk or rights-affecting work.
+
+## Article 8 — Continuous vs. Final Review
+
+Review may occur at different points in the lifecycle:
+
+### Section 1 — Continuous Review
+
+The Reviewer monitors Task outputs as they are produced, providing early detection of quality issues. Appropriate for long-running Services with many Tasks where early correction saves significant rework.
+
+### Section 2 — Milestone Review
+
+The Reviewer evaluates work at defined checkpoints—typically at workstream boundaries or after critical Tasks complete.
+
+### Section 3 — Final Review
+
+The Reviewer evaluates the complete Service output and evidence package before the outcome is returned to the Principal.
+
+Every consequential mission MUST include at least a final review. The governing contract determines whether continuous or milestone review is also required.
+
+## Article 9 — Review Failure States
+
+- (a) **Criteria Failure:** Success criteria are absent, ambiguous, or unmeasurable.
+- (b) **Evidence Failure:** The evidence package is incomplete, inconsistent, or unverifiable.
+- (c) **Independence Failure:** The Reviewer lacks independence from the executor.
+- (d) **Integrity Failure:** The Reviewer certifies an outcome without adequate verification.
+- (e) **Timeliness Failure:** The review is not completed within the governance window.
+- (f) **Scope Failure:** The Reviewer evaluates only part of the required criteria.
+
+## Article 10 — Review and Rework
+
+When work is returned for correction:
+
+- (a) The Service MUST address the specific deficiencies identified in the Review Record.
+- (b) Correction MUST NOT introduce new scope or authority.
+- (c) The corrected output MUST be resubmitted for review.
+- (d) The Reviewer MUST verify that the identified deficiencies have been addressed.
+- (e) The rework cycle MUST be bounded. Unlimited rework is itself a governance failure.
+- (f) If rework cannot resolve the deficiencies, the work MUST be escalated or the mission MUST be reassessed.
+
+## Article 11 — Constitutional Rules of the Review Architecture
+
+- (a) No consequential outcome may be returned to the Principal without independent review.
+- (b) No Reviewer may certify an outcome without examining the evidence.
+- (c) No Reviewer may accept work that fails to meet the governing success criteria because the output appears useful.
+- (d) No Reviewer may be the same actor that executed the work (for Tier 2+ actions).
+- (e) No Review Record may be omitted from the institutional record.
+- (f) No review may be conducted without access to the governing contracts.
+- (g) No evidence deficiency may be silently overlooked.
+- (h) No unlimited rework cycle may persist without escalation.
+- (i) No Reviewer may substitute its own criteria for those defined in the governing contracts.
+- (j) No review decision may override the Architect's Codex.
+
+## Closing Declaration of Part VIII
+
+The Review Architecture ensures that the Matrix distinguishes between work that was done and work that was done well.
+
+It prevents intelligent systems from self-certifying their own outcomes. It requires that every consequential result be independently evaluated against the criteria that the Principal established at the beginning of the mission.
+
+The Reviewer does not judge intent. It judges results.
+
+The Reviewer does not evaluate capability. It evaluates evidence.
+
+The Reviewer does not reward effort. It verifies value.
+
+Through the Review Architecture, the Matrix commits to a standard of truth: that no outcome may be declared successful without evidence that it actually is.
+
+---
+
+# Part IX — Memory, Provenance, and Institutional Learning
+### The Constitutional Architecture for Preserving Truth and Enabling Governed Evolution
+
+## Opening Declaration
+
+An intelligent system without memory is a system without accountability.
+
+If the system cannot recall what it was asked to do, who authorized it, what it did, what evidence it produced, and whether the outcome was verified, then governance exists only in the moment of execution and vanishes afterward.
+
+Memory is the constitutional office responsible for ensuring that none of this is lost.
+
+But memory is not merely storage. It is governed preservation—a system that maintains the provenance, integrity, and accessibility of institutional truth across time.
+
+The Matrix requires three capabilities from its memory architecture:
+
+1. **Accountability Memory** — the ability to trace any action back to its origin, authority, execution, and outcome.
+2. **Provenance** — the ability to trace any fact, source, or inference back to its origin and the chain of reasoning through which it was derived.
+3. **Institutional Learning** — the ability to improve governance, planning, execution, and risk management based on the accumulated record of past performance.
+
+Each of these serves a different purpose, but all depend on the same foundation: that the record is complete, honest, and governed.
+
+## Article 1 — What Memory Must Preserve
+
+Memory MUST preserve every constitutional artifact produced during a mission's lifecycle.
+
+### Section 1 — Core Records
+
+- (a) **Intent Records** — The Intent Contract, including all amendments, clarifications, and revocations.
+- (b) **Planning Records** — The Service Execution Plan, capability maps, workstream definitions, dependency graphs, and resource plans.
+- (c) **Execution Records** — Task Contracts, inputs, tool calls, outputs, evidence packages, confidence assessments, and exception reports.
+- (d) **Governance Records** — Guardian Decision Records, including risk assessments, policy evaluations, approval conditions, and rejections.
+- (e) **Review Records** — Reviewer assessments, criteria evaluations, acceptance or rejection decisions, and correction requirements.
+- (f) **State Records** — Every state transition, custody transfer, acknowledgment, pause, suspension, escalation, and terminal event.
+- (g) **Escalation Records** — Escalation packets, routing decisions, interim actions, authority responses, and resolution outcomes.
+- (h) **Amendment Records** — Every change to every governing contract, including the prior version, changed fields, reason, and authorizing actor.
+- (i) **Failure Records** — Every failure classification, root cause, affected state, rollback or compensation action, and recovery outcome.
+- (j) **Outcome Records** — The final verified outcome, the Principal's acceptance or rejection, and the archival record.
+
+## Article 2 — Provenance Architecture
+
+Provenance answers the question: **Where did this come from?**
+
+Every fact, claim, data point, inference, and recommendation within the Matrix MUST be traceable to its origin.
+
+### Section 1 — Provenance Chain
+
+A provenance chain links a final output back through every step that produced it:
+
+```
+Output
+  ↑ produced by
+Task Execution
+  ↑ using inputs from
+Data Source (with trust level)
+  ↑ retrieved via
+Tool Call (with timestamp and parameters)
+  ↑ authorized by
+Task Contract
+  ↑ created by
+Service Execution Plan
+  ↑ authorized by
+Intent Contract
+  ↑ expressed by
+Principal
+```
+
+### Section 2 — Provenance Requirements
+
+- (a) Every data input MUST identify its source, retrieval method, timestamp, and trust level.
+- (b) Every inference MUST identify the inputs from which it was derived and the method used.
+- (c) Every recommendation MUST identify the evidence on which it is based.
+- (d) No derived conclusion may be presented as an original fact.
+- (e) No source may be fabricated or misattributed.
+- (f) Provenance MUST survive aggregation—when multiple sources contribute to a conclusion, all sources MUST remain traceable.
+
+### Section 3 — Provenance Record
+
+```json
+{
+  "provenance_record": {
+    "record_id": "",
+    "subject": "",
+    "claim": "",
+    "source_type": "primary | derived | inferred | external | model_generated",
+    "source_references": [
+      {
+        "source_id": "",
+        "source_name": "",
+        "retrieval_method": "",
+        "retrieved_at": "",
+        "trust_level": "authoritative | verified | unverified | unknown",
+        "data_version": ""
+      }
+    ],
+    "derivation_method": "",
+    "derivation_inputs": [],
+    "confidence": 0.0,
+    "assumptions": [],
+    "limitations": [],
+    "created_by": "",
+    "created_at": ""
+  }
+}
+```
+
+## Article 3 — Memory Integrity
+
+The institutional record MUST be trustworthy.
+
+### Section 1 — Integrity Requirements
+
+- (a) **Immutability** — Once a record is committed, it MUST NOT be altered. Corrections MUST be appended as new records that reference and supersede the original, preserving the original for audit.
+- (b) **Completeness** — No significant action, decision, or outcome may be omitted from the record.
+- (c) **Consistency** — Records MUST NOT contain internal contradictions. Where contradictions are detected, they MUST be flagged and resolved through governed processes.
+- (d) **Availability** — Authorized actors MUST be able to retrieve relevant records within a reasonable time.
+- (e) **Access Control** — Records MUST be accessible only to actors with appropriate authorization. Sensitive records MUST be protected.
+
+### Section 2 — Integrity Verification
+
+The system SHOULD periodically verify memory integrity through: record completeness checks (are all expected lifecycle events recorded?), provenance chain verification (can every claim be traced?), consistency checks (do related records agree?), and access audit (was every record access authorized?).
+
+## Article 4 — Memory Access Model
+
+Not all actors should have access to all records.
+
+### Section 1 — Access Principles
+
+- (a) Access MUST be proportional to need and authority.
+- (b) The Principal MAY access all records related to missions they authorized.
+- (c) The Guardian MAY access records necessary for governance evaluation.
+- (d) The Reviewer MAY access records necessary for outcome verification.
+- (e) The Service MAY access records necessary for planning and coordination.
+- (f) Tasks MAY access only the records specified in their context package.
+- (g) No actor may access records from unrelated missions without explicit authorization.
+
+### Section 2 — Access Record
+
+Every access to institutional memory MUST itself be recorded:
+
+```json
+{
+  "memory_access": {
+    "access_id": "",
+    "requester_id": "",
+    "requester_role": "",
+    "records_accessed": [],
+    "purpose": "",
+    "authorization_reference": "",
+    "accessed_at": "",
+    "data_returned": "full | partial | denied"
+  }
+}
+```
+
+## Article 5 — Institutional Learning
+
+Memory enables the institution to improve over time.
+
+### Section 1 — Learning Domains
+
+- (a) **Governance Learning** — Which governance patterns (gate placements, risk thresholds, approval rules) produce the best outcomes?
+- (b) **Planning Learning** — Which decomposition strategies, sequencing decisions, and resource allocations perform well?
+- (c) **Execution Learning** — Which executor assignments, tool configurations, and confidence thresholds produce reliable results?
+- (d) **Risk Learning** — Which risk assessments proved accurate? Which risks were underestimated or overestimated?
+- (e) **Failure Learning** — What patterns precede failures? What recovery strategies are most effective?
+- (f) **Review Learning** — What types of deficiencies are most commonly caught in review? What corrections are most frequently required?
+
+### Section 2 — Learning Process
+
+```
+Historical Records
+      ↓
+Pattern Analysis
+      ↓
+Candidate Improvement
+      ↓
+Guardian Review (constitutional compatibility)
+      ↓
+Approved Change
+      ↓
+Implementation
+      ↓
+Monitoring
+      ↓
+Memory (record the learning itself)
+```
+
+### Section 3 — Learning Constraints
+
+- (a) **Learning MUST NOT override constitutional governance.** A learned optimization MUST NOT bypass Guardian gates, skip review, or expand scope.
+- (b) **Learning MUST be transparent.** Every learned change MUST be recorded with its rationale, the evidence that supports it, and the approval that authorized it.
+- (c) **Learning MUST be reversible.** If a learned improvement produces worse outcomes, the prior behavior MUST be restorable.
+- (d) **Learning MUST preserve human authority.** Automated improvements to consequential governance processes MUST be approved by a human authority before taking effect.
+- (e) **Learning MUST NOT fabricate evidence.** Pattern analysis MUST be based on actual historical records, not on inferred or generated data.
+
+## Article 6 — Retention and Archival
+
+Not all records need to be retained indefinitely.
+
+### Section 1 — Retention Principles
+
+- (a) The governing contract defines the retention period for each type of record.
+- (b) Records related to consequential actions (financial, legal, safety, rights-affecting) MUST be retained for the period required by applicable policy or regulation.
+- (c) Records related to low-risk, informational work MAY have shorter retention periods.
+- (d) No record may be destroyed while it is subject to audit, investigation, or dispute.
+- (e) When records are archived, they MUST remain retrievable for the defined retention period.
+
+### Section 2 — Retention Policy Schema
+
+```json
+{
+  "retention_policy": {
+    "policy_id": "",
+    "record_type": "",
+    "retention_period_days": 0,
+    "retention_basis": "regulatory | organizational | contractual | operational",
+    "destruction_authorized_by": "",
+    "destruction_method": "",
+    "exceptions": []
+  }
+}
+```
+
+## Article 7 — Memory and the Architect's Codex
+
+Memory embodies Codex Principle 9: **Memory must preserve truth.**
+
+This means:
+
+- (a) Historical records MUST NOT be altered to conceal failure or fabricate success.
+- (b) Provenance MUST be honest—no misattribution, no fabricated sources.
+- (c) The record MUST include what went wrong, not only what went right.
+- (d) Uncomfortable truths MUST be preserved with the same fidelity as favorable outcomes.
+- (e) Memory serves the institution's long-term integrity, not any actor's short-term reputation.
+
+## Article 8 — Memory Failure States
+
+- (a) **Integrity Failure** — Records are altered, corrupted, or internally inconsistent.
+- (b) **Completeness Failure** — Significant actions, decisions, or outcomes are unrecorded.
+- (c) **Provenance Failure** — The origin of a recorded fact cannot be traced.
+- (d) **Access Failure** — Authorized actors cannot retrieve records within a reasonable time.
+- (e) **Retention Failure** — Records are destroyed before their retention period expires.
+- (f) **Learning Failure** — The institution fails to extract improvement from accumulated experience.
+- (g) **Confidentiality Failure** — Records are accessed by unauthorized actors.
+
+## Article 9 — Constitutional Rules of Memory, Provenance, and Institutional Learning
+
+- (a) No consequential action may go unrecorded.
+- (b) No record may be altered after commitment; corrections must be appended.
+- (c) No fact may be presented without traceable provenance.
+- (d) No derived conclusion may be presented as an original fact.
+- (e) No record may be destroyed while subject to audit or dispute.
+- (f) No learning may override constitutional governance.
+- (g) No learned change may take effect without recorded approval.
+- (h) No memory access may occur without authorization and logging.
+- (i) No uncomfortable truth may be suppressed to protect reputation.
+- (j) No memory system may operate without periodic integrity verification.
+
+## Closing Declaration of Part IX
+
+Memory is the constitutional commitment to truth that persists after execution ends.
+
+It ensures that the institution can answer, at any future point: What was requested? Who authorized it? How was it planned? What was done? What evidence exists? What was the outcome? What went wrong? What was learned?
+
+Through Memory, the Matrix transforms individual missions into institutional wisdom. Through Provenance, it ensures that every claim can be traced to its source. Through Institutional Learning, it enables governed improvement without compromising constitutional integrity.
+
+Memory does not merely record the past. It provides the foundation upon which the future can be governed with greater confidence, accuracy, and accountability.
+
+The institution that remembers faithfully is the institution that can be trusted to act wisely.
+
+---
+
+# Part X — Escalation, Exception Management, and Constitutional Recovery
+### The Architecture for Uncertainty, Exception, Emergency, and the Restoration of Constitutional Order
+
+## Opening Declaration
+
+The preceding nine Parts of this Volume define how the Matrix operates when everything works as intended—when authority is clear, scope is bounded, execution succeeds, and outcomes are verified.
+
+Part X defines what happens when it does not.
+
+Every complex system encounters situations that fall outside its normal operating parameters. Authority becomes uncertain. Instructions conflict. Data is unreliable. Tools fail. Risk exceeds tolerance. Unexpected conditions emerge. Constitutional violations are detected. Emergencies demand immediate action.
+
+The measure of a governed system is not whether it avoids these situations—it cannot—but whether it handles them through constitutional processes rather than improvisation.
+
+Escalation is the governed movement of unresolved questions to the appropriate authority.
+
+Exception Management is the governed handling of conditions that the normal execution path cannot resolve.
+
+Constitutional Recovery is the governed restoration of the system to a constitutionally valid state after a disruption.
+
+Together, they complete the governance loop and ensure that the Matrix remains governed even when ordinary execution is insufficient.
+
+## Article 1 — The Escalation Architecture
+
+### Section 1 — Purpose
+
+Escalation exists because not every question can be answered at the level where it arises.
+
+A Task may encounter data it was not authorized to see. A Service may discover that its plan requires authority it does not possess. A Guardian may face a policy question that exceeds its jurisdiction.
+
+In each case, the correct response is not to improvise, ignore, or suppress the question. The correct response is to move the question to someone with the authority to answer it.
+
+### Section 2 — Escalation Triggers
+
+Escalation MUST be triggered when:
+
+- (a) **Authority is missing or uncertain.** The actor cannot verify that it possesses the authority to proceed.
+- (b) **Instructions conflict.** Two valid instructions produce contradictory requirements.
+- (c) **Confidence is below threshold.** The actor's uncertainty about the correct action exceeds the declared tolerance.
+- (d) **Risk exceeds tolerance.** The assessed risk of proceeding exceeds the declared risk tolerance.
+- (e) **Sensitive data is encountered unexpectedly.** Data that was not anticipated in the contract is discovered during execution.
+- (f) **A governance violation is detected.** The actor detects that a constitutional rule has been or would be violated.
+- (g) **A dependency fails critically.** A required predecessor is unavailable and no fallback is defined.
+- (h) **An irreversible action is proposed without explicit authority.** The contract does not explicitly authorize the level of permanence involved.
+- (i) **Affected parties are discovered who are not represented in the contract.** The action would affect people or entities not contemplated by the governing contracts.
+- (j) **A novel situation arises with no precedent.** The system encounters a condition that has never been addressed by its governance framework.
+
+### Section 3 — Escalation Must Not Be Suppressed
+
+A triggered escalation is a constitutional command, not a suggestion.
+
+The system MUST NEVER:
+
+- (a) suppress an escalation trigger to preserve workflow continuity,
+- (b) downgrade an escalation to avoid interrupting execution,
+- (c) resolve the question through improvisation when the trigger requires human authority,
+- (d) or allow urgency to override the requirement for proper authorization.
+
+## Article 2 — The Escalation Packet
+
+When escalation is triggered, the system MUST create an Escalation Packet containing all information the receiving authority needs to make an informed decision.
+
+```json
+{
+  "escalation_packet": {
+    "escalation_id": "",
+    "trigger": "",
+    "trigger_source_role": "",
+    "trigger_source_id": "",
+    "object_id": "",
+    "object_type": "intent_contract | service_plan | task_contract",
+    "context": {
+      "current_state": "",
+      "work_completed": "",
+      "work_remaining": "",
+      "evidence_so_far": [],
+      "relevant_contracts": [],
+      "relevant_policies": [],
+      "affected_parties": []
+    },
+    "question": "",
+    "options": [],
+    "recommendation": "",
+    "recommendation_rationale": "",
+    "urgency": "routine | priority | urgent | critical",
+    "interim_action": "continue_limited | pause | contain | block",
+    "interim_action_rationale": "",
+    "routing": {
+      "route_to_role": "",
+      "route_to_id": "",
+      "fallback_route_to_role": "",
+      "fallback_route_to_id": ""
+    },
+    "response_deadline_minutes": 0,
+    "fallback_action": "",
+    "fallback_authorization": "",
+    "created_at": "",
+    "resolved_at": "",
+    "resolution": "",
+    "resolution_authority": "",
+    "resolution_rationale": ""
+  }
+}
+```
+
+### Section 1 — Escalation Packet Requirements
+
+- (a) The question MUST be specific enough for the authority to decide without re-investigating.
+- (b) The context MUST include what has been done, what remains, and what is at stake.
+- (c) Options SHOULD be presented where possible, with the actor's recommendation and rationale.
+- (d) The urgency MUST be classified honestly—not inflated to force faster response and not deflated to avoid interruption.
+- (e) The interim action MUST be proportional to the risk of continuing without resolution.
+
+## Article 3 — Escalation Routing
+
+### Section 1 — Routing Principles
+
+- (a) Escalation MUST be routed to the role or authority best positioned to resolve the question.
+- (b) The default escalation path follows the authority chain: Task → Service → Principal.
+- (c) Governance questions MAY be routed directly to the Guardian.
+- (d) Questions that exceed the Principal's authority MAY be routed to a governing body or institutional authority.
+- (e) Every escalation route MUST have a fallback in case the primary authority is unavailable.
+
+### Section 2 — Routing Hierarchy
+
+```
+Task
+  ↓ (execution uncertainty)
+Service
+  ↓ (coordination uncertainty)
+Principal
+  ↓ (authority uncertainty)
+Governing Body / Institutional Authority
+
+Guardian (governance questions from any level)
+  ↓ (policy uncertainty beyond Guardian jurisdiction)
+Constitutional Council / Policy Authority
+```
+
+## Article 4 — Interim Behavior During Escalation
+
+While an escalation is unresolved, the system MUST follow the interim behavior defined in the escalation rule.
+
+### Section 1 — Interim Behavior Options
+
+- (a) **Continue with Limitations** — Execution may continue for work that does not depend on the escalated question. The scope of continued execution MUST be narrower than normal.
+- (b) **Pause** — All execution within the affected scope halts. State is preserved. No new actions proceed.
+- (c) **Contain** — The system takes protective action to prevent the uncertain condition from spreading. Affected data or systems are isolated.
+- (d) **Block** — All execution halts immediately. No actions of any kind proceed until the authority responds.
+
+### Section 2 — Interim Behavior Selection
+
+The selection MUST be proportional to risk:
+
+- (a) Routine uncertainty → Continue with limitations
+- (b) Moderate risk → Pause
+- (c) Privacy, safety, or security concern → Contain
+- (d) Constitutional violation or critical risk → Block
+
+## Article 5 — Escalation Deadlines and Fallback
+
+Every escalation MUST have a response deadline and a fallback action.
+
+### Section 1 — Deadline Principles
+
+- (a) The deadline MUST be proportional to the urgency classification.
+- (b) Critical escalations MUST have short deadlines (minutes to hours).
+- (c) Routine escalations MAY have longer deadlines (hours to days).
+- (d) The deadline MUST be communicated to the receiving authority.
+
+### Section 2 — Fallback Actions
+
+If the deadline expires without a response:
+
+- (a) The fallback action defined in the escalation rule executes.
+- (b) Common fallback actions include: extend the deadline, escalate to a higher authority, cancel the affected work, or execute the safest available option.
+- (c) The fallback action MUST itself be authorized by the governing contract.
+- (d) Fallback execution MUST be recorded as a governance event.
+
+## Article 6 — Exception Management
+
+An exception is a condition that the normal execution path cannot handle but that does not necessarily require escalation to a higher authority.
+
+### Section 1 — Exception Categories
+
+- (a) **Input Exceptions** — Required data is missing, malformed, stale, or inconsistent.
+- (b) **Tool Exceptions** — An authorized tool fails, times out, or returns an error.
+- (c) **Dependency Exceptions** — A prerequisite Task fails or produces an unexpected output.
+- (d) **Capacity Exceptions** — Resource limits are reached (time, budget, API calls, tokens).
+- (e) **Environmental Exceptions** — External systems are unavailable or behave unexpectedly.
+- (f) **Concurrency Exceptions** — Parallel Tasks conflict or produce inconsistent results.
+
+### Section 2 — Exception Handling Principles
+
+- (a) Every exception MUST be classified and recorded.
+- (b) The governing contract SHOULD define handling rules for anticipated exceptions.
+- (c) Unanticipated exceptions MUST trigger escalation.
+- (d) Exception handling MUST NOT silently change the outcome.
+- (e) Retries for transient exceptions MUST be bounded and MUST NOT risk duplicate effects.
+- (f) The system MUST NOT treat exception suppression as exception handling.
+
+### Section 3 — Exception Record
+
+```json
+{
+  "exception_record": {
+    "exception_id": "",
+    "exception_type": "input | tool | dependency | capacity | environmental | concurrency",
+    "object_id": "",
+    "description": "",
+    "detected_at": "",
+    "detected_by": "",
+    "severity": "low | medium | high | critical",
+    "handling_action": "retry | fallback | skip | pause | escalate",
+    "handling_result": "",
+    "escalation_required": false,
+    "escalation_id": "",
+    "impact_on_outcome": "",
+    "resolved_at": "",
+    "resolved_by": ""
+  }
+}
+```
+
+## Article 7 — Constitutional Recovery
+
+Constitutional recovery is the process of restoring the system to a constitutionally valid state after a disruption.
+
+A disruption is any event that leaves the system in a state where normal governance cannot operate: a constitutional violation has occurred, authority chains are broken, state integrity is compromised, evidence has been lost or corrupted, multiple cascading failures have occurred, or an emergency action was taken outside normal governance.
+
+### Section 1 — Recovery Principles
+
+- (a) **Recovery MUST restore constitutional order, not merely resume execution.** Resuming execution in an ungoverned state is worse than stopping.
+- (b) **Recovery MUST preserve evidence of what caused the disruption.** The disruption itself is an institutional learning opportunity.
+- (c) **Recovery MUST be authorized.** Recovery actions require authority, even in emergencies.
+- (d) **Recovery MUST NOT create new violations.** The process of restoring order must itself be governed.
+- (e) **Recovery MUST verify the restored state.** After recovery, the system MUST confirm that constitutional governance is fully operational before resuming normal work.
+
+### Section 2 — Recovery Process
+
+```
+Disruption Detected
+      ↓
+Containment (stop affected execution, protect evidence)
+      ↓
+Assessment (classify the disruption, identify affected objects)
+      ↓
+Authority (identify who has authority to direct recovery)
+      ↓
+Recovery Plan (define steps to restore constitutional order)
+      ↓
+Guardian Review (is the recovery plan constitutionally valid?)
+      ↓
+Recovery Execution (restore state, repair authority chains, verify integrity)
+      ↓
+Verification (confirm constitutional governance is restored)
+      ↓
+Resumption Decision (resume, amend, or terminate affected missions)
+      ↓
+Memory (record the entire recovery for institutional learning)
+```
+
+### Section 3 — Recovery Record
+
+```json
+{
+  "recovery_record": {
+    "recovery_id": "",
+    "disruption_type": "violation | authority_break | state_corruption | evidence_loss | cascade_failure | emergency_action",
+    "disruption_description": "",
+    "detected_at": "",
+    "detected_by": "",
+    "affected_objects": [],
+    "containment_actions": [],
+    "containment_timestamp": "",
+    "assessment": {
+      "scope_of_disruption": "",
+      "root_cause": "",
+      "affected_parties": [],
+      "reversibility": ""
+    },
+    "recovery_authority": "",
+    "recovery_plan": [],
+    "guardian_review": {
+      "guardian_id": "",
+      "decision": "",
+      "conditions": []
+    },
+    "recovery_actions": [],
+    "verification": {
+      "constitutional_governance_restored": false,
+      "state_integrity_verified": false,
+      "evidence_integrity_verified": false,
+      "authority_chains_verified": false
+    },
+    "resumption_decision": "resume | amend | terminate",
+    "resumption_authority": "",
+    "recovered_at": "",
+    "lessons_learned": [],
+    "institutional_learning_record_id": ""
+  }
+}
+```
+
+## Article 8 — Emergency Authority
+
+In rare circumstances, an emergency may require action before normal governance can complete.
+
+### Section 1 — Emergency Authority Principles
+
+- (a) **Emergency does not suspend the Constitution.** Emergency authority is itself a governed process, not an escape from governance.
+- (b) **Emergency authority MUST be pre-defined.** The governing contracts SHOULD identify who holds emergency authority and what actions it permits.
+- (c) **Emergency authority MUST be narrow.** It authorizes only the minimum action necessary to prevent imminent harm or preserve critical state.
+- (d) **Emergency actions MUST be recorded immediately.** Every action taken under emergency authority MUST be documented with the same rigor as normal execution.
+- (e) **Emergency authority expires.** Once the immediate threat is contained, normal governance MUST resume.
+- (f) **Emergency actions MUST be reviewed.** After the emergency, all actions taken under emergency authority MUST undergo retrospective Guardian and Reviewer evaluation.
+
+### Section 2 — Emergency Authority Schema
+
+```json
+{
+  "emergency_authority": {
+    "authority_id": "",
+    "holder_role": "",
+    "holder_id": "",
+    "trigger_conditions": [],
+    "permitted_actions": [],
+    "prohibited_actions": [],
+    "maximum_duration_minutes": 0,
+    "reporting_requirements": [],
+    "retrospective_review_required": true,
+    "defined_in_contract": ""
+  }
+}
+```
+
+## Article 9 — Post-Incident Analysis
+
+Every significant disruption, escalation, or recovery event MUST be followed by a post-incident analysis.
+
+### Section 1 — Analysis Requirements
+
+- (a) **Timeline** — What happened, in what order, with what timing?
+- (b) **Root Cause** — What was the underlying cause of the disruption?
+- (c) **Contributing Factors** — What conditions made the disruption more likely or more severe?
+- (d) **Response Evaluation** — Was the response timely, proportional, and constitutionally valid?
+- (e) **Impact Assessment** — What were the actual consequences?
+- (f) **Governance Evaluation** — Did the governance framework perform as designed? Where did it fail?
+- (g) **Improvement Recommendations** — What changes would prevent recurrence or improve response?
+
+### Section 2 — Post-Incident Record
+
+```json
+{
+  "post_incident_analysis": {
+    "analysis_id": "",
+    "incident_references": [],
+    "timeline": [],
+    "root_cause": "",
+    "contributing_factors": [],
+    "response_evaluation": "",
+    "impact": {
+      "operational": "",
+      "data": "",
+      "people": "",
+      "financial": "",
+      "reputational": ""
+    },
+    "governance_evaluation": "",
+    "governance_gaps": [],
+    "recommendations": [],
+    "approved_changes": [],
+    "change_authority": "",
+    "completed_at": ""
+  }
+}
+```
+
+## Article 10 — The Governance Loop
+
+Part X completes the governance loop that began in Part I.
+
+The complete loop is:
+
+```
+Human Intent (Part I)
+      ↓
+Authorized Contract (Part III)
+      ↓
+Service Plan (Part IV)
+      ↓
+Bounded Tasks (Part V)
+      ↓
+State Governance (Part VI)
+      ↓
+Guardian Review (Part VII)
+      ↓
+Execution
+      ↓
+Independent Review (Part VIII)
+      ↓
+Memory and Provenance (Part IX)
+      ↓
+Escalation and Recovery (Part X)
+      ↓
+Return to the Principal (Part I)
+```
+
+At every point in this loop, the system is governed. At every point, authority is traceable. At every point, actions are bounded. At every point, outcomes are verifiable. At every point, uncertainty has a governed path.
+
+The loop is closed. The Constitution is complete.
+
+## Article 11 — Constitutional Rules of Escalation, Exception Management, and Constitutional Recovery
+
+- (a) No escalation trigger may be suppressed.
+- (b) No escalation may be resolved through improvisation when human authority is required.
+- (c) No interim behavior may exceed the risk tolerance of the governing contract.
+- (d) No escalation deadline may pass without either a response or a fallback action.
+- (e) No exception may be silently suppressed.
+- (f) No unanticipated exception may be handled without escalation.
+- (g) No recovery may bypass constitutional governance.
+- (h) No recovery may resume execution before constitutional order is verified.
+- (i) No emergency authority may exist without pre-defined scope, limits, and retrospective review.
+- (j) No significant disruption may pass without post-incident analysis and institutional learning.
+- (k) No part of this architecture may override the Architect's Codex.
+
+## Closing Declaration of Part X
+
+Escalation, Exception Management, and Constitutional Recovery exist because governed intelligence must remain governed even when the unexpected occurs.
+
+The system that works only under ideal conditions is not a governed system. It is a demonstration.
+
+A governed system must handle ambiguity, failure, conflict, emergency, and disruption through constitutional processes—not through silence, improvisation, or abandonment of its principles.
+
+Through Escalation, the Matrix ensures that uncertainty reaches the authority capable of resolving it. Through Exception Management, the Matrix ensures that operational disruptions are classified, handled, and recorded. Through Constitutional Recovery, the Matrix ensures that even after the most serious disruptions, the system can restore itself to a constitutionally valid state and resume governed operation.
+
+The governance loop is now complete.
+
+Human intent enters the Matrix through the Intent Contract. It is preserved through Service planning, Task execution, Guardian review, and independent verification. It is recorded through Memory and Provenance. And when the ordinary path is insufficient, Escalation, Exception Management, and Constitutional Recovery ensure that governance continues.
+
+The AI Genius Blueprint™ Principal–Service–Task Orchestration Matrix is hereby constitutionally complete.
+
+The Foundational Model is established. The Roles are defined. The Contracts are specified. The States are governed. The Guardian stands watch. The Reviewer verifies truth. Memory preserves the record. And Escalation ensures that what cannot be resolved is never silently ignored.
+
+This is the constitutional architecture for governed intelligence.
+
+---
+
+*The AI Genius Blueprint™ and the Principal–Service–Task Orchestration Matrix are the intellectual property of Keion D. Edwards, MBA — Founder and Chief Architect, AI Genius Blueprint™ Standards Program, Atlanta, Georgia.*
+
+*End of Constitution Version 1.0 (AGB-CON-001).*
