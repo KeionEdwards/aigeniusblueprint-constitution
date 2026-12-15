@@ -1,0 +1,16 @@
+{
+  "name": "voice-memo-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Record voice memos in the browser, download AI-ready audio, and analyze transcripts with Claude.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0"
+  }
+}
